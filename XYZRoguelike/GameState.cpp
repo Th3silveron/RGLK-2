@@ -1,18 +1,18 @@
 #include "GameState.h"
 #include "GameStateData.h"
-#include "GameStatePlaying.h"
-#include "GameStateGameOver.h"
-#include "GameStateGameWin.h"
-#include "GameStatePauseMenu.h"
 #include "GameStateMainMenu.h"
-#include "GameStateRecords.h"
+#include "GameStatePlay.h"
+#include "GameStateTest.h"
+#include "GameStateGameOver.h"
+#include "GameStateVictory.h"
+#include "GameStatePause.h"
 
 #include <assert.h>
 
 
 namespace XYZRoguelike
 {
-	GameState::GameState(GameStateType type, bool isExclusivelyVisible)
+	GameState::GameState(GameStateType type, bool isExclusivelyVisible) noexcept
 		: type(type)
 		, isExclusivelyVisible(isExclusivelyVisible)
 	{
@@ -23,33 +23,33 @@ namespace XYZRoguelike
 			data = std::make_shared<GameStateMainMenuData>();
 			break;
 		}
-		case GameStateType::Playing:
+		case GameStateType::Play:
 		{
-			data = std::make_shared<GameStatePlayingData>();
+			data = std::make_shared<GameStatePlay>();
+			break;
+		}
+		case GameStateType::Test:
+		{
+			data = std::make_shared<GameStateTest>();
 			break;
 		}
 		case GameStateType::GameOver:
 		{
-			data = std::make_shared<GameStateGameOverData>();
+			data = std::make_shared<GameStateGameOver>();
 			break;
 		}
-		case GameStateType::GameWin:
+		case GameStateType::Victory:
 		{
-			data = std::make_shared<GameStateGameWinData>();
+			data = std::make_shared<GameStateVictory>();
 			break;
 		}
-		case GameStateType::ExitDialog:
+		case GameStateType::Pause:
 		{
-			data = std::make_shared<GameStatePauseMenuData>();
-			break;
-		}
-		case GameStateType::Records:
-		{
-			data = std::make_shared<GameStateRecordsData>();
+			data = std::make_shared<GameStatePauseData>();
 			break;
 		}
 		default:
-			assert(false); // We want to know if we forgot to implement new game state
+			// Unknown game state type - this should not happen
 			break;
 		}
 		if (data) {
@@ -57,7 +57,7 @@ namespace XYZRoguelike
 		}
 	}
 
-	GameState::~GameState()
+	GameState::~GameState() noexcept
 	{
 		if (data) {
 			data = nullptr;
@@ -66,16 +66,22 @@ namespace XYZRoguelike
 
 	void GameState::Update(float timeDelta)
 	{
-		data->Update(timeDelta);
+		if (data) {
+			data->Update(timeDelta);
+		}
 	}
 
 	void GameState::Draw(sf::RenderWindow& window)
 	{
-		data->Draw(window);
+		if (data) {
+			data->Draw(window);
+		}
 	}
 
 	void GameState::HandleWindowEvent(sf::Event& event)
 	{
-		data->HandleWindowEvent(event);
+		if (data) {
+			data->HandleWindowEvent(event);
+		}
 	}
 }

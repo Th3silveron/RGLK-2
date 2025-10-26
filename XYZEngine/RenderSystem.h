@@ -13,11 +13,12 @@ namespace XYZEngine
 		sf::RenderWindow& GetMainWindow() const;
 
 		void Render(const sf::Drawable& drawable);
+		void ExitGame();
 
 	private:
 		sf::RenderWindow* window;
 
-		RenderSystem() {}
+		RenderSystem() : window(nullptr) {}
 		~RenderSystem() {}
 
 		RenderSystem(RenderSystem const&) = delete;

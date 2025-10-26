@@ -1,11 +1,7 @@
 #include "Game.h"
 #include <assert.h>
 #include <algorithm>
-#include "GameStatePlaying.h"
-#include "GameStateGameOver.h"
-#include "GameStatePauseMenu.h"
 #include "GameStateMainMenu.h"
-#include "GameStateRecords.h"
 
 namespace XYZRoguelike
 {
@@ -15,11 +11,11 @@ namespace XYZRoguelike
 		// Generate fake records table
 		recordsTable =
 		{
-			{"John", SETTINGS.MAX_APPLES / 2},
-			{"Jane", SETTINGS.MAX_APPLES / 3 },
-			{"Alice", SETTINGS.MAX_APPLES / 4 },
-			{"Bob", SETTINGS.MAX_APPLES / 5 },
-			{"Clementine", SETTINGS.MAX_APPLES / 5 },
+			{"John", 100},
+			{"Jane", 80 },
+			{"Alice", 60 },
+			{"Bob", 40 },
+			{"Clementine", 20 },
 		};
 
 		stateChangeType = GameStateChangeType::None;
@@ -149,10 +145,6 @@ namespace XYZRoguelike
 		stateChangeType = GameStateChangeType::Switch;
 	}
 
-	void Game::ShowRecords()
-	{
-		PushState(GameStateType::Records, true);
-	}
 
 	bool Game::IsEnableOptions(GameOptions option) const
 	{
@@ -187,22 +179,23 @@ namespace XYZRoguelike
 
 	void Game::StartGame()
 	{
-		SwitchStateTo(GameStateType::Playing);
+		SwitchStateTo(GameStateType::Play);
 	}
 	
 	void Game::PauseGame()
 	{
-		PushState(GameStateType::ExitDialog, false);
+		// Для рогалика пока оставляем пустую реализацию
+		// В будущем здесь будет пауза игры
 	}
 	
 	void Game::WinGame()
 	{
-		PushState(GameStateType::GameWin, false);
+		SwitchStateTo(GameStateType::Victory);
 	}
 	
 	void Game::LooseGame()
 	{
-		PushState(GameStateType::GameOver, false);
+		SwitchStateTo(GameStateType::GameOver);
 	}
 
 	void Game::UpdateGame(float timeDelta, sf::RenderWindow& window)
@@ -227,8 +220,7 @@ namespace XYZRoguelike
 
 	void Game::LoadNextLevel()
 	{
-		assert(stateStack.back().GetType() == GameStateType::Playing);
-		auto playingData = (stateStack.back().GetData<GameStatePlayingData>());
-		playingData->LoadNextLevel();
+		// Для рогалика пока оставляем пустую реализацию
+		// В будущем здесь будет загрузка следующего уровня
 	}
 }

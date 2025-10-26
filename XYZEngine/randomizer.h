@@ -27,7 +27,8 @@ T random(T lower = T(0), T higher = T(99)) {
     using uniform_distribution_type = typename uniform_distribution_selector<std::is_integral<T>::value, T>::type;
 
     uniform_distribution_type distribution(lower, higher);
-    static std::mt19937 engine;
+    static std::random_device rd;  // Will be used to obtain a seed for the random number engine
+    static std::mt19937 engine(rd()); // Standard mersenne_twister_engine seeded with rd()
 
     return distribution(engine);
 }

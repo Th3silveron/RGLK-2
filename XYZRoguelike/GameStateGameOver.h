@@ -1,29 +1,48 @@
 #pragma once
-#include "SFML/Graphics.hpp"
 #include "GameStateData.h"
+#include "Menu.h"
+#include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 
 namespace XYZRoguelike
 {
-	class Game;
+    class GameStateGameOver : public GameStateData
+    {
+    public:
+        GameStateGameOver();
+        virtual ~GameStateGameOver();
 
-	class GameStateGameOverData : public GameStateData
-	{
-	public:
-		void Init() override;
-		void HandleWindowEvent(const sf::Event& event) override;
-		void Update(float timeDelta) override;
-		void Draw(sf::RenderWindow& window) override;
+        void Init() override;
+        void Shutdown() override;
+        void HandleWindowEvent(const sf::Event& event) override;
+        void Update(float timeDelta) override;
+        void Draw(sf::RenderWindow& window) override;
 
-	private:
-		// Resources
-		sf::Font font;
+    private:
+        void ApplyTextStyle(sf::Text& text, unsigned int size, bool isTitle = false);
+        sf::Vector2f GetTextOrigin(const sf::Text& text, sf::Vector2f anchor);
+        void PlaySound(const std::string& soundName);
+        void UpdateSelectedItemText();
 
-		float timeSinceGameOver = 0.f;
-
-		// UI data
-		sf::RectangleShape background;
-		sf::Text gameOverText;
-		sf::Text hintText;
-		std::vector<sf::Text> recordsTableTexts;
-	};
+    private:
+        sf::Font font;
+        sf::Text titleText;
+        sf::Text statsText;
+        Menu menu;
+        sf::Texture backgroundTexture;
+        sf::Sprite backgroundSprite;
+        sf::Sound soundEffect;
+        sf::Sound loseSound; // Sound for game over (plays once)
+        std::string previousSelectedItemText;
+    };
 }
+
+
+
+
+
+
+
+
+
+

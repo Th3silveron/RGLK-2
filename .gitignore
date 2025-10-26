@@ -3,3 +3,10 @@
 **/x86/
 *.vcxproj.filters
 *.vcxproj.user
+*.log
+*.pdb
+*.obj
+*.idb
+*.ilk
+*.pch
+*.tlog

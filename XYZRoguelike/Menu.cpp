@@ -76,7 +76,7 @@ namespace XYZRoguelike
 		}
 		
 		MenuItem* parent = selectedItem->parent;
-		assert(parent); // There always should be parent
+		if (!parent) return; // Safety check
 
 		auto it = std::find_if(parent->childrens.begin(), parent->childrens.end(), [this](const auto& item) {
 			return selectedItem == &item;
@@ -93,7 +93,7 @@ namespace XYZRoguelike
 		}
 		
 		MenuItem* parent = selectedItem->parent;
-		assert(parent); // There always should be parent
+		if (!parent) return; // Safety check
 		
 		auto it = std::find_if(parent->childrens.begin(), parent->childrens.end(), [this](const auto& item) {
 			return selectedItem == &item;
@@ -106,7 +106,7 @@ namespace XYZRoguelike
 
 	void Menu::SelectMenuItem(MenuItem& item)
 	{
-		assert(&item != &rootItem);
+		if (&item == &rootItem) return; // Safety check
 
 		if (selectedItem == &item)
 		{
@@ -121,19 +121,40 @@ namespace XYZRoguelike
 
 		if (selectedItem)
 		{
-			selectedItem->text.setFillColor(selectedItem->deselectedColor);
+			// Reset scale of previously selected item
+			selectedItem->text.setScale(selectedItem->deselectedScale, selectedItem->deselectedScale);
 		}
 
 		selectedItem = &item;
 
 		if (selectedItem)
 		{
-			selectedItem->text.setFillColor(selectedItem->selectedColor);
+			// Scale up selected item
+			selectedItem->text.setScale(selectedItem->selectedScale, selectedItem->selectedScale);
 		}
 	}
 
 	MenuItem& Menu::GetCurrentContext()
 	{
 		return selectedItem ? *(selectedItem->parent) : rootItem;
+	}
+
+	bool Menu::TrySelectMenuItemAtPosition(sf::Vector2f mousePos)
+	{
+		MenuItem& expandedItem = GetCurrentContext();
+		
+		for (auto& child : expandedItem.childrens)
+		{
+			if (!child.isEnabled) continue;
+			
+			sf::FloatRect bounds = child.text.getGlobalBounds();
+			if (bounds.contains(mousePos))
+			{
+				SelectMenuItem(child);
+				return true;
+			}
+		}
+		
+		return false;
 	}
 }

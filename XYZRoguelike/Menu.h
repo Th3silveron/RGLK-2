@@ -15,8 +15,8 @@ namespace XYZRoguelike
 		Alignment childrenAlignment = Alignment::Min;
 		float childrenSpacing;
 
-		sf::Color selectedColor = sf::Color::Yellow;
-		sf::Color deselectedColor = sf::Color::White;
+		float selectedScale = 1.15f; // Scale up when selected
+		float deselectedScale = 1.0f;
 
 		bool isEnabled = true;
 		std::vector<MenuItem> childrens;
@@ -41,6 +41,9 @@ namespace XYZRoguelike
 		void SwitchToPreviousMenuItem();
 		void SwitchToNextMenuItem();
 
+		// Mouse support
+		bool TrySelectMenuItemAtPosition(sf::Vector2f mousePos);
+		
 		MenuItem& GetCurrentContext();
 
 	private:

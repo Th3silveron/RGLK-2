@@ -8,29 +8,37 @@ namespace XYZRoguelike
 	{
 		None = 0,
 		MainMenu,
-		Playing,
-		GameOver,
-		GameWin,
-		ExitDialog,
-		Records,
+		Play,  // Main game state
+		Test,  // Sprite test state
+		GameOver, // Death screen
+		Victory,  // Victory screen
+		Pause,    // Pause menu
 	};
 
 	class GameState
 	{
 	public:
 		GameState() = default;
-		GameState(GameStateType type, bool isExclusivelyVisible);
+		GameState(GameStateType type, bool isExclusivelyVisible) noexcept;
 		GameState(const GameState& state) = delete;
-		GameState(GameState&& state) { operator=(std::move(state)); }
-
-		~GameState();
-
-		GameState& operator= (const GameState& state) = delete;
-		GameState& operator= (GameState&& state) noexcept {
+		GameState(GameState&& state) noexcept 
+		{
 			type = state.type;
 			data = std::move(state.data);
 			isExclusivelyVisible = state.isExclusivelyVisible;
 			state.data = nullptr;
+		}
+
+		~GameState() noexcept;
+
+		GameState& operator= (const GameState& state) = delete;
+		GameState& operator= (GameState&& state) noexcept {
+			if (this != &state) {
+				type = state.type;
+				data = std::move(state.data);
+				isExclusivelyVisible = state.isExclusivelyVisible;
+				state.data = nullptr;
+			}
 			return *this;
 		}
 
